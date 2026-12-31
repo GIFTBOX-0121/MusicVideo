@@ -1592,6 +1592,7 @@
 #stpCards #stpOpenAurora .stp-goal-row{display:flex;align-items:baseline;justify-content:space-between;gap:3px;margin-bottom:3px}
 #stpCards #stpOpenAurora .stp-daily{min-width:0;font-size:clamp(10px,2.8vw,15px)}
 #stpCards #stpOpenAurora #stpDayPercent{flex:none;font-size:9px;font-weight:800;color:#577e99}
+#stpCards #stpOpenAurora .stp-cumulative-caption{display:block;text-align:center;font-size:8px;font-weight:750;line-height:1;margin-top:4px;color:#577e99}
 #mvVideoThumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 8px}
 #mvVideoThumbs a{display:block;min-width:0;overflow:hidden;border-radius:6px;aspect-ratio:16/9;background:#101d36}
 #mvVideoThumbs img{display:block;width:100%;height:100%;object-fit:cover}
@@ -1719,7 +1720,7 @@
     <section id="stpCards" aria-label="Auroraとキリ番が近い楽曲の進捗">
       <button class="stp-card stp-card-aurora" id="stpOpenAurora" type="button" aria-label="Auroraの目標詳細を開く">
         <span class="stp-head"><span class="stp-head-name">✦ Aurora</span><span class="stp-arrow">›</span></span>
-        <span id="stpPhaseLabel" class="stp-sub">11/22までに200万回</span>
+        <span id="stpPhaseLabel" class="stp-sub">目指せ1000万回！</span>
         <span id="stpTotalCompare" class="stp-total-compare" title="昨日と今日の0時から最新保存時刻までの累積再生増加数を比較">
           <span class="stp-total-row"><span>前日同時刻トータル比</span><span id="stpTotalYesterday">昨日 —</span></span>
           <span class="stp-total-row stp-total-values"><span id="stpTotalRatio">—</span><span id="stpTotalDiff">—</span></span>
@@ -1727,6 +1728,7 @@
         <span class="stp-aurora-bottom">
           <span class="stp-goal-row"><span id="stpDayNumbers" class="stp-daily">取得中…</span><span id="stpDayPercent">—</span></span>
           <span class="stp-rail" style="display:block"><span id="stpDayFill" class="stp-fill"></span><span id="stpDayToday" class="stp-today"></span><span id="stpDaySpark" class="stp-spark"></span></span>
+          <span class="stp-cumulative-caption">1000万回までの進捗</span>
         </span>
       </button>
       <button class="stp-card stp-card-kiriban" id="stpOpenKiriban" type="button" aria-label="7曲のキリ番進捗を拡大する">
@@ -1742,7 +1744,7 @@
     <div class="a10-content">
     <div class="a10-scroll"><div class="a10-inner">
       <div class="a10-axis"><span></span><span>300万</span><span>400万</span><span>500万</span><span>600万</span><span>700万</span><span>800万</span><span>900万</span><span>1000万</span></div>
-      <div class="a10-line goal"><span class="a10-name">目標通過</span><div class="a10-line-body"><div class="a10-track"><div class="a10-fill" id="a10GoalFill"></div></div><div class="a10-dates" id="a10GoalDates"></div></div></div>
+      <div class="a10-line goal"><span class="a10-name">達成記録</span><div class="a10-line-body"><div class="a10-track"><div class="a10-fill" id="a10GoalFill"></div></div><div class="a10-dates" id="a10GoalDates"></div></div></div>
       <div class="a10-line actual"><span class="a10-name">最新予想</span><div class="a10-line-body"><div class="a10-track"><div class="a10-fill" id="a10ActualFill"></div></div><div class="a10-dates" id="a10ActualDates"></div></div></div>
     </div></div>
     <div class="a10-bottom">
@@ -4104,10 +4106,10 @@ setInterval(
  <div class="stp-page">
   <div class="stp-nav"><div id="stpModalTitle" class="stp-nav-title">Aurora</div><button id="stpClose" class="stp-close" type="button" aria-label="閉じる">✕</button></div>
   <div id="stpAuroraDetail" hidden>
-   <div class="stp-box"><div class="stp-summary"><div><div id="stpDeadline" class="stp-summary-label"></div><div class="stp-summary-label">目標までの残り</div></div><div id="stpRemaining" class="stp-summary-big">—</div></div></div>
+   <div class="stp-box"><div class="stp-summary"><div><div id="stpDeadline" class="stp-summary-label"></div><div class="stp-summary-label">1000万回までの残り</div></div><div id="stpRemaining" class="stp-summary-big">—</div></div></div>
    <div class="stp-box"><div class="stp-title-row"><span>時間帯別グラフ</span><select id="stpDate" class="stp-select" aria-label="グラフの日付を選択"></select></div>
-    <div class="stp-legend"><span class="stp-legend-item"><i class="stp-legend-key"></i>前日</span><span class="stp-legend-item"><i class="stp-legend-key actual"></i>実績</span><span class="stp-legend-item"><i class="stp-legend-key goal"></i>目標</span></div>
-    <div class="stp-chart-scroller"><svg id="stpGraph" class="stp-chart-svg" role="img" aria-label="1時間ごとの前日実績、目標、当日実績"></svg></div>
+    <div class="stp-legend"><span class="stp-legend-item"><i class="stp-legend-key"></i>前日</span><span class="stp-legend-item"><i class="stp-legend-key actual"></i>実績</span></div>
+    <div class="stp-chart-scroller"><svg id="stpGraph" class="stp-chart-svg" role="img" aria-label="1時間ごとの前日実績、当日実績"></svg></div>
    </div>
    <div class="stp-box"><div class="stp-title-row">時間別データ</div><div id="stpHourGroups"></div></div>
   </div>
@@ -4116,6 +4118,20 @@ setInterval(
 </section>
 
 <script>
+/* Share only the existing Aurora history request between the roadmap and the Aurora detail.
+   No new Worker routes or YouTube API requests. */
+const stpReadAuroraHistory=(()=>{
+  let pending=null,cached=null,loadedAt=0;
+  return function(){
+    if(pending)return pending;
+    if(cached&&Date.now()-loadedAt<540000)return Promise.resolve(cached);
+    pending=fetch('https://musicvideo-views.starsx0601.workers.dev/mv-compare-history',{cache:'no-store'})
+      .then(response=>{if(!response.ok)throw Error('history HTTP '+response.status);return response.json();})
+      .then(data=>{if(!Array.isArray(data.series))throw Error('history format');cached=data;loadedAt=Date.now();return data;})
+      .finally(()=>{pending=null;});
+    return pending;
+  };
+})();
 /* STARS BASE 2026 Aurora / milestones. Entirely independent of loadData(). */
 (function initStarsNewProgress(){
   'use strict';
@@ -4179,23 +4195,20 @@ setInterval(
     if(!topPayload)return;
     const aurora=topPayload.summary||{};
     const mapped=new Map((topPayload.milestones||[]).map(m=>[m.id,m]));
-    const selected=phaseGoal(aurora.views);
-    const phase=selected.phase==='first';
-    $('stpPhaseLabel').textContent=phase?'11/22までに200万回':'12/30 17時までに1,000万回';
-    const actual=finiteViews(aurora.daily_actual);
-    const goal=finiteViews(aurora.daily_target);
+    const views=finiteViews(aurora.views);
+    const goal=10000000;
+    $('stpPhaseLabel').textContent='目指せ1000万回！';
     const fill=$('stpDayFill'),today=$('stpDayToday'),spark=$('stpDaySpark');
-    // Do not turn a missing daily goal into 0% or display cumulative lifetime views.
-    if(actual===null||goal===null){
-      $('stpDayNumbers').textContent=actual===null?'今日の実績を取得中…':N(actual)+' / 目標計算中';
+    if(views===null){
+      $('stpDayNumbers').textContent='取得中…';
       fill.style.width='0%';today.style.left='0%';today.style.width='0%';spark.style.display='none';
       $('stpDayPercent').textContent='—';
     }else{
-      $('stpDayNumbers').textContent=N(actual)+' / '+N(goal);
-      const percent=goal>0?clamp(actual/goal*100,0,100):100;
+      $('stpDayNumbers').textContent=N(views);
+      const percent=clamp(views/goal*100,0,100);
       fill.style.width='0%';
       today.style.left='0%';today.style.width=percent+'%';
-      spark.style.display=actual>0?'block':'none';
+      spark.style.display=views>0?'block':'none';
       spark.style.left=clamp(percent,1,99)+'%';
       $('stpDayPercent').textContent=percent.toFixed(1)+'%';
     }
@@ -4250,7 +4263,7 @@ setInterval(
   function renderChart(rows){
     const graph=$('stpGraph');graph.replaceChildren();
     const W=960,L=63,R=18,T=25,B=40,PH=330,H=T+PH+B;
-    const high=Math.max(1,...rows.flatMap(r=>[r.previous_day_actual||0,r.goal||0,r.actual||0]));
+    const high=Math.max(1,...rows.flatMap(r=>[r.previous_day_actual||0,r.actual||0]));
     const candidate=[100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000];
     const tick=candidate.find(v=>v>=high/5)||Math.ceil(high/500000/5)*500000;
     const ymax=Math.max(tick*5,1);
@@ -4277,11 +4290,7 @@ setInterval(
         const rect=svgEl('rect',{x:cx+3,y:y(row.actual),width:13,height,rx:1.3,fill:'#61a2ce',opacity:row.state==='active'?.72:1});
         rect.append(svgEl('title',{},`${hour}時 実績 ${N(row.actual)}回`));graph.append(rect);
       }
-      if(Number.isFinite(row.goal)){
-        const yy=y(row.goal);
-        const line=svgEl('line',{x1:cx-12,y1:yy,x2:cx+14,y2:yy,stroke:'#42bade','stroke-width':3.5,'stroke-linecap':'round'});
-        line.append(svgEl('title',{},`${hour}時 目標 ${N(row.goal)}回`));graph.append(line);
-      }
+
     }
   }
   function renderHourTable(rows){
@@ -4296,36 +4305,33 @@ setInterval(
       const scroll=document.createElement('div');scroll.className='stp-hour-scroll';
       const table=document.createElement('table');table.className='stp-hour-table';
       const thead=document.createElement('thead'),heading=document.createElement('tr');
-      for(const title of ['時間','前日','目標','実績','±差分']){const cell=document.createElement('th');cell.textContent=title;if(title==='前日')cell.title='選択した日の前日・同じ時間帯の再生増加数';heading.append(cell);}
+      for(const title of ['時間','前日','実績','±差分']){const cell=document.createElement('th');cell.textContent=title;if(title==='前日')cell.title='選択した日の前日・同じ時間帯の再生増加数';heading.append(cell);}
       thead.append(heading);table.append(thead);
       const tbody=document.createElement('tbody');
       for(const r of group){
         const tr=document.createElement('tr');
-        const diff=r.state==='complete'&&Number.isFinite(r.goal)&&Number.isFinite(r.actual)?r.actual-r.goal:null;
+        const diff=r.state==='complete'&&Number.isFinite(r.previous_day_actual)&&Number.isFinite(r.actual)?r.actual-r.previous_day_actual:null;
         const values=[String(r.hour).padStart(2,'0')+':00',
           r.previous_day_actual==null?'—':N(r.previous_day_actual),
-          r.goal==null?'—':N(r.goal),
           r.actual==null?'—':N(r.actual),
           diff===null?'—':(diff>0?'+':'')+N(diff)];
         values.forEach((v,i)=>{const cell=document.createElement('td');cell.textContent=v;
-          if(i===4&&diff!==null)cell.className=diff>=0?'stp-plus':'stp-minus';tr.append(cell);});
+          if(i===3&&diff!==null)cell.className=diff>=0?'stp-plus':'stp-minus';tr.append(cell);});
         tbody.append(tr);
       }
       table.append(tbody);scroll.append(table);details.append(scroll);parent.append(details);
     }
   }
   function renderAurora(){
-    const summary=detailPayload?.summary||topPayload?.summary;
-    if(!summary)return;
-    const phase1=summary.phase==='first';
-    $('stpDeadline').textContent=phase1?'11/22 23:59｜200万回目標':'12/30 17:00｜1,000万回目標';
-    $('stpRemaining').textContent=summary.remaining==null?'—':N(summary.remaining)+'回';
+    const views=finiteViews(topPayload?.summary?.views)??finiteViews(detailPayload?.summary?.views);
+    $('stpDeadline').textContent='目指せ1000万回！';
+    $('stpRemaining').textContent=views===null?'—':N(Math.max(0,10000000-views))+'回';
     if(!detailPayload?.rows)return;
     const dates=[...new Set(detailPayload.rows.map(r=>r.date))];
     const select=$('stpDate');
     const currentDate=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
     if(!selectedDay||!dates.includes(selectedDay))selectedDay=dates.includes(currentDate)?currentDate:dates[dates.length-1];
-    if(select.options.length!==dates.length){
+    if(select.options.length!==dates.length||dates.some((date,i)=>select.options[i]?.value!==date)){
       select.replaceChildren();
       for(const date of dates){const opt=document.createElement('option');opt.value=date;opt.textContent=date.slice(5).replace('-','/');select.append(opt);}
     }
@@ -4355,13 +4361,65 @@ setInterval(
       }
     })().finally(()=>{pendingTop=null});return pendingTop;
   }
+  // Preserve available historical hourly rows. Extend the detail after the retired
+  // deadline using saved observations (JST), without extrapolating missing records.
+  function extendAuroraRows(savedRows,history){
+    const H=3600000,D=24*H,JST=9*H,now=Date.now();
+    const oldEnd=Date.parse('2026-12-30T17:00:00+09:00');
+    const points=(history?.series?.find(s=>s.video_id==='pEn9DmzsQJw')?.records||[])
+      .map(r=>({t:Date.parse(r.recorded_at),v:finiteViews(r.views)}))
+      .filter(p=>Number.isFinite(p.t)&&p.t<=now&&p.v!==null&&p.v>=0)
+      .sort((a,b)=>a.t-b.t);
+    const latest=points.at(-1);
+    const merged=new Map((Array.isArray(savedRows)?savedRows:[]).map(r=>[r.date+'T'+r.hour,r]));
+    if(!latest)return [...merged.values()];
+    const dayOf=t=>new Date(t+JST).toISOString().slice(0,10);
+    const midnight=t=>Math.floor((t+JST)/D)*D-JST;
+    const valueAt=t=>{
+      let lo=0,hi=points.length;
+      while(lo<hi){const mid=(lo+hi)>>1;if(points[mid].t<t)lo=mid+1;else hi=mid;}
+      const b=points[lo],a=points[lo-1];
+      if(b?.t===t)return b.v;
+      if(!a||!b||b.t-a.t>20*60000)return null;
+      return Math.round(a.v+(b.v-a.v)*(t-a.t)/(b.t-a.t));
+    };
+    const growth=(a,b)=>{const x=valueAt(a),y=valueAt(b);return x!==null&&y!==null&&y>=x?y-x:null;};
+    const first=midnight(points[0].t),last=midnight(now);
+    for(let day=first;day<=last;day+=D){
+      const date=dayOf(day);
+      for(let hour=0;hour<24;hour++){
+        const start=day+hour*H,end=start+H,key=date+'T'+hour;
+        const old=merged.get(key);
+        // Existing completed measurements before the deadline are authoritative.
+        if(old&&start<oldEnd&&old.state==='complete'&&old.actual!=null&&old.previous_day_actual!=null)continue;
+        const previous_day_actual=growth(start-D,end-D);
+        let actual=null,state='future';
+        if(end<=now){actual=growth(start,end);state=actual!==null?'complete':'missing';}
+        else if(start<=now){state='active';if(latest.t>=start&&latest.t<end)actual=growth(start,latest.t);}
+        // Keep old measurements that are available, but never use old deadline-limited rows after 17:00.
+        if(old&&start<oldEnd){
+          merged.set(key,{...old,previous_day_actual:old.previous_day_actual??previous_day_actual,actual:old.actual??actual,state:old.actual!=null?old.state:state});
+        }else merged.set(key,{date,hour,previous_day_actual,actual,state});
+      }
+    }
+    return [...merged.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.hour-b.hour);
+  }
   async function loadDetail(){
     if(pendingDetail)return pendingDetail;
     pendingDetail=(async()=>{
       try{
-        const response=await fetch(ROOT+'/aurora-target-tracker?t='+Date.now(),{cache:'no-store'});
-        if(!response.ok)throw new Error('HTTP '+response.status);
-        detailPayload=await response.json();if(mode==='aurora')renderAurora();
+        const [tracker,history]=await Promise.allSettled([
+          fetch(ROOT+'/aurora-target-tracker?t='+Date.now(),{cache:'no-store'})
+            .then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json();}),
+          stpReadAuroraHistory()
+        ]);
+        const old=tracker.status==='fulfilled'?tracker.value:null;
+        const saved=history.status==='fulfilled'?history.value:null;
+        if(!old&&!saved)throw Error('Aurora history unavailable');
+        const rows=extendAuroraRows(old?.rows,saved);
+        if(!rows.length)throw Error('Aurora hourly rows unavailable');
+        detailPayload={summary:old?.summary||topPayload?.summary,rows};
+        if(mode==='aurora')renderAurora();
       }catch(error){console.warn('Aurora tracker:',error);
         if(mode==='aurora'&&!detailPayload){$('stpDeadline').textContent='詳細データを取得できませんでした';$('stpGraph').replaceChildren();}
       }
@@ -4398,7 +4456,7 @@ setInterval(
  'use strict';
  const root=document.getElementById('aurora10mRoadmap');if(!root)return;
  const $=id=>root.querySelector('#'+id);
- const BASE=2000000,END=10000000,DEADLINE=Date.parse('2026-12-30T17:00:00+09:00');
+ const BASE=2000000,END=10000000;
  const TARGETS=Array.from({length:8},(_,i)=>(i+3)*1000000);
  const ROOT='https://musicvideo-views.starsx0601.workers.dev';
  const fmt=n=>Math.round(n).toLocaleString('ja-JP');
@@ -4411,7 +4469,7 @@ setInterval(
  const progress=n=>Math.max(0,Math.min(100,(n-BASE)/(END-BASE)*100));
  function dates(id,values){
    const node=$(id);node.replaceChildren();
-   values.forEach(value=>{const el=document.createElement('span');el.textContent=shortDate(value);node.appendChild(el);});
+   values.forEach(value=>{const el=document.createElement('span');el.textContent=typeof value==='string'?value:shortDate(value);node.appendChild(el);});
  }
  function unavailable(message){
    $('a10StatusText').textContent=message;
@@ -4423,12 +4481,12 @@ setInterval(
  }
  async function refresh(){
   try{
-   const [historyResponse,liveResponse]=await Promise.all([
-     fetch(ROOT+'/mv-compare-history',{cache:'no-store'}),
+   const [history,liveResponse]=await Promise.all([
+     stpReadAuroraHistory(),
      fetch(ROOT+'/?t='+Date.now(),{cache:'no-store'})
    ]);
-   if(!historyResponse.ok||!liveResponse.ok)throw Error('history/live HTTP error');
-   const history=await historyResponse.json(),live=await liveResponse.json();
+   if(!liveResponse.ok)throw Error('live HTTP error');
+   const live=await liveResponse.json();
    const source=(history.series||[]).find(s=>s.video_id==='pEn9DmzsQJw');
    const points=(source?.records||[])
      .map(r=>({t:Date.parse(r.recorded_at),v:Number(r.views)}))
@@ -4464,24 +4522,22 @@ setInterval(
        }
      }
    }catch(e){console.warn('Aurora cumulative comparison',e);}
-   const firstReached=points.find(p=>p.v>=BASE);
-   // Never substitute the current date for an unverified 2M crossing.
-   if(!firstReached)throw Error('2M crossing not present in saved history');
-   const start=firstReached.t;
-   if(start>=DEADLINE)throw Error('invalid crossing date');
    const video=(live.videos||[]).find(v=>v.id==='pEn9DmzsQJw');
    const views=Number(video?.views);
-   if(!video||!Number.isFinite(views))throw Error('live views missing');
+   if(!video||video.views==null||video.views===''||!Number.isFinite(views))throw Error('live views missing');
    const now=Date.now();
-   const ideal=BASE+Math.max(0,Math.min(1,(now-start)/(DEADLINE-start)))*(END-BASE);
-   const goalDates=TARGETS.map(n=>start+(n-BASE)/(END-BASE)*(DEADLINE-start));
-   dates('a10GoalDates',goalDates);
-   $('a10GoalFill').style.width=progress(ideal)+'%';
+   const achievedDates=TARGETS.map(n=>{
+     const hit=points.find(p=>p.v>=n);
+     // The first saved observation at or above the milestone confirms its date.
+     return hit?hit.t:NaN;
+   });
+   dates('a10GoalDates',achievedDates);
+   $('a10GoalFill').style.width=progress(views)+'%';
    $('a10ActualFill').style.width=progress(views)+'%';
-   const diff=Math.round(views-ideal),ahead=diff>=0;
-   $('a10Status').classList.toggle('ahead',ahead);
-   $('a10Symbol').textContent=ahead?'↗':'◷';
-   $('a10StatusText').textContent=ahead?'目標より+'+fmt(diff)+'回再生中！':'目標まであと'+fmt(-diff)+'回！';
+   const remaining=Math.max(0,END-views);
+   $('a10Status').classList.toggle('ahead',remaining===0);
+   $('a10Symbol').textContent=remaining===0?'✦':'◷';
+   $('a10StatusText').textContent=remaining===0?'1000万回達成！':'1000万回まであと'+fmt(remaining)+'回！';
    // 24-hour average pace from saved Aurora views, not the six-hour pace.
    // Select the nearest record to 24 hours ago (within a 2-hour tolerance).
    const referenceTime=now-24*3600000;
@@ -4496,8 +4552,8 @@ setInterval(
      }
      return validPace?now+(n-views)/pace*3600000:NaN;
    });
-   dates('a10ActualDates',predictions);
-   $('a10Prediction').textContent=shortDate(predictions[7]);
+   dates('a10ActualDates',predictions.map((date,i)=>views>=TARGETS[i]?'達成':date));
+   $('a10Prediction').textContent=views>=END?(shortDate(achievedDates[7])==='—'?'達成':shortDate(achievedDates[7])):shortDate(predictions[7]);
   }catch(e){
    console.warn('10M roadmap: saved-history calculation unavailable',e);
    unavailable('履歴データを確認中…');
